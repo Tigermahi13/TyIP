@@ -20,20 +20,24 @@ cat << 'EOF' > $PREFIX/bin/tyip
 #!/data/data/com.termux/files/usr/bin/bash
 python3 ~/TyIP/TyIP.py "$@"
 EOF
-chmod +x $PREFIX/bin/tyip```
+chmod +x $PREFIX/bin/tyip
+```
 
 ###Linux(Ubuntu/Kali/Debian)
-```sudo apt update && sudo apt install -y git python3 tor
+```bash
+sudo apt update && sudo apt install -y git python3 tor
 git clone https://github.com/Tigermahi13/TyIP.git
 cd TyIP
 chmod +x TyIP.py
-sudo ln -sf "$(pwd)/TyIP.py" /usr/local/bin/tyip```
+sudo ln -sf "$(pwd)/TyIP.py" /usr/local/bin/tyip
+```
 
 ### Windows (Git Bash / PowerShell)
 ```bash
 git clone https://github.com/Tigermahi13/TyIP.git
 cd TyIP
-python TyIP.py```
+python TyIP.py
+```
  N.B.: Ensure python3 is installed and Tor is running locally on 127.0.0.1:9050 if using Tor features.
 
 ## Disclaimer
