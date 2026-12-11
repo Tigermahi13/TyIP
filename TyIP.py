@@ -11,7 +11,30 @@ import struct
 import ipaddress
 import subprocess
 import urllib.request
+import hashlib
+import platform
 from datetime import datetime
+
+SECRET_SALT = "TyIP_Secret_2026_ChangeMe"
+
+def get_device_id() -> str:
+    info = f"{platform.system()}-{platform.machine()}-{os.path.expanduser('~')}"
+    return hashlib.sha256(info.encode("utf-8")).hexdigest()[:10].upper()
+
+def expected_key(device_id: str) -> str:
+    raw = f"{device_id.strip()}:{SECRET_SALT}".encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:12].upper()
+
+def verify_access():
+    dev_id = get_device_id()
+    print(f"\n[*] Your Device ID: {dev_id}")
+    user_key = input("[?] Enter Access Key: ").strip().upper()
+    if user_key != expected_key(dev_id):
+        print("[!] Invalid Access Key. Contact the author to unlock.")
+        sys.exit(1)
+    print("[+] Access Granted!\n")
+
+verify_access()
 
 RED_BOLD = "\x1b[1;38;2;255;50;50m"
 GREEN_BOLD = "\x1b[1;38;2;0;255;100m"
